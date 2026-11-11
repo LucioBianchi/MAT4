@@ -41,7 +41,7 @@ La suma es un Grupo Conmutativo
 	- En el resto de la columna donde hay coeficiente principal los elementos son 0.
 	- si hay filas de 0 están al final.
 - Existen 3 tipos de operaciones elementales sobre las filas de una matriz que permiten llevar cualquier matriz 𝐴 ∈ ℝ𝑚𝑥𝑛 a una matriz equivalente reducida y escalonada por filas:
-	![[Pasted image 20261031164205.png|336]]
+	![Pasted image 20261031164205.png](<../Imágenes/Pasted image 20261031164205.png>)
 - A𝑹 que es la matriz escalonada y reducida por filas equivalente con 𝑨, esto se escribe 𝑨 ≈𝒇 𝑨𝑹 o simplemente 𝑨 ≈ 𝑨𝑹
 *Rango de una matriz*
 - Se llama rango de una matriz A, indicado con r ( A) , al número de filas no nulas de la escalonada y reducida por filas 𝐴𝑅 equivalente con A.

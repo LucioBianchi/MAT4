@@ -1,7 +1,7 @@
 *Relación binaria:* Dados dos conjuntos no vacı́os A y B, una relación binaria definida entre los mismos es
 un subconjunto del *producto cartesiano A × B*, caracterizado por alguna propiedad común a sus
 elementos
-![[Pasted image 20261107170532.png]]
+![Pasted image 20261107170532.png](<../Imágenes/Pasted image 20261107170532.png>)
 
 *Dominio e Imagen de una Relación:*
 - Se llama *dominio* de R al conjunto de elementos x de A tales que (x, y) ∈ R
@@ -9,10 +9,10 @@ elementos
 
 *Relación Inversa:* Sea R una relación de A en B. Se llama relación inversa de R al subconjunto de B × A
 definido por:
-![[Pasted image 20261107170629.png]]
+![Pasted image 20261107170629.png](<../Imágenes/Pasted image 20261107170629.png>)
 
 *Composición:* Dadas las relaciones R en A × B y S en B × C se puede construir la relación composición
-![[Pasted image 20261107170643.png]]
+![Pasted image 20261107170643.png](<../Imágenes/Pasted image 20261107170643.png>)
 
 *Propiedades:*
 	• *Reflexividad*: R será reflexiva si para todo x ∈ A vale que xRx
@@ -32,7 +32,7 @@ Si todos los elementos de A son comparables dos a dos entonces se dice que A est
 *Conjuntos Ordenados*: Un conjunto A junto con un orden (parcial/total) R es un conjunto ordenado. (conjunto parcialmente/totalmente ordenado).
 
 *Diagramas de Hasse:*
-![[Pasted image 20261107171019.png]]
+![Pasted image 20261107171019.png](<../Imágenes/Pasted image 20261107171019.png>)
 
 *Relaciones de Equivalencia:* Diremos que una relación R definida sobre un conjunto A reflexiva, simétrica y transitiva es una relación de equivalencia (ó que es un equivalencia en A)
 

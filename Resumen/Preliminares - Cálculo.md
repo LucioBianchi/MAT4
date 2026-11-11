@@ -12,7 +12,7 @@ El lı́mite lim f (x) existe si y sólo si ambos lı́mites laterales existen y
 *Derivada*: nos permite determinar la pendiente de la recta tangente a una curva en un punto dado.
 
 *Cociente incremental de Newton*: Sea f una función, y sea x un número en el dominio de f . Llamamos derivada de f en x al lı́mite del cociente incremental de f en x cuando el incremento tiende a 0, siempre que ese lı́mite exista. a la derivada la indicamos f ′ (x). Entonces: 
-![[Pasted image 20261107120403.png]]
+![Pasted image 20261107120403.png](<../Imágenes/Pasted image 20261107120403.png>)
 
 *Reglas de derivación para funciones de una variable:* ver las reglas listadas en el apunte p(73)
 
