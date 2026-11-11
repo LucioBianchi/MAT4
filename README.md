@@ -2,6 +2,8 @@
 
 Apuntes y resúmenes de Matemática 4. Las imágenes están enlazadas con rutas relativas para que se vean directamente desde GitHub.
 
+El material completo de referencia está disponible en [Teoría Merged.pdf](<Teoría Merged.pdf>); las menciones a páginas dentro de los resúmenes abren directamente la página correspondiente.
+
 ## Contenidos
 
 - [Álgebra Lineal](<Resumen/Algebra Lineal.md>)
