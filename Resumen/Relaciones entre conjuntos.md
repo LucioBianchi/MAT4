@@ -28,10 +28,10 @@ Dadas las relaciones R en A × B y S en B × C se puede construir la relación c
 
 ## Propiedades
 
-    • **Reflexividad**: R será reflexiva si para todo x ∈ A vale que xRx
-    • **Simetrı́a**: R será simétrica si para todo x, y en A vale que xRy implica yRx
-    • **Antisimetrı́a**: R será antisimétrica si para todo x, y en A vale que xRy e yRx implican que x = y
-    • **Transitividad**: R será transitiva si para todo x, y, z en A vale que xRy e yRz implican que xRz
+- **Reflexividad**: R será reflexiva si para todo x ∈ A vale que xRx
+- **Simetrı́a**: R será simétrica si para todo x, y en A vale que xRy implica yRx
+- **Antisimetrı́a**: R será antisimétrica si para todo x, y en A vale que xRy e yRx implican que x = y
+- **Transitividad**: R será transitiva si para todo x, y, z en A vale que xRy e yRz implican que xRz
 
 ## Relaciones de Orden
 

@@ -9,7 +9,9 @@ la vez. Se clasifican en:
 
 ver apunte
 
-**Recíproco** y **contrarrecíproco** del condicional:
+## Recíproco y contrarrecíproco
+
+Recíproco y contrarrecíproco del condicional:
 
 ![Pasted image 20261107122458.png](<../Imágenes/Pasted image 20261107122458.png>)
 
@@ -31,6 +33,8 @@ Decimos que dos proposiciones P y Q formadas ambas por las mismas letras proposi
 
 - Existencial
 - Universal
+
+## Conjuntos
 
 Un **conjunto** es la reunión de entes u objetos bien definidos y diferenciables entre sı́, que en general tienen caracterı́sticas similares. Estos entes u objetos se llaman elementos del conjunto. Se pueden expresar por:
 - Diagrama de Venn

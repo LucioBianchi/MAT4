@@ -1,6 +1,8 @@
 # Cálculo Multivariable
 
-    Una función real f de **dos variables** es una regla que asigna a cada par ordenado de números reales (x, y) un único número real f (x, y). 
+## Funciones de dos variables
+
+Una función real f de **dos variables** es una regla que asigna a cada par ordenado de números reales (x, y) un único número real f (x, y).
 El **dominio** de f (Dom(f )), que es el subconjunto de **R2**
 
 Se llama **gráfica** de una función f de dos variables al conjunto de todos los puntos del espacio con coordenadas (x, y, z) tales que (x, y) ∈ Dom(f ) y z = f (x, y).
@@ -27,7 +29,10 @@ relación entre las coordenadas polares y las coordenadas cartesianas. Pueden se
 
 ![Pasted image 20261107142034.png](<../Imágenes/Pasted image 20261107142034.png>)
 
-**Continuidad** se generaliza a funciones de varias variables, ası́ para funciones de dos variables el concepto de continuidad está basado en la noción intuitiva de una función cuya gráfica es una **superficie sin huecos ni rupturas.**
+## Continuidad
+
+La **continuidad** se generaliza a funciones de varias variables. Para funciones de dos variables, el concepto está basado en la noción intuitiva de una función cuya gráfica es una **superficie sin huecos ni rupturas**.
+
 - Buscar definición 1.13 [p. 132](<../Teoría Merged.pdf#page=132>) para la definición formal
 
     ![Pasted image 20261107142155.png](<../Imágenes/Pasted image 20261107142155.png>)
@@ -65,8 +70,7 @@ Si f (x, y) **es diferenciable en (x0 , y0)**, entonces f **es continua** en (x0
 
 ## Linealización
 
-Se denomina linealización de f en el punto P0 = (x0 , y0 ), o también *polinomio de Taylor de
-primer orden alrededor de P0* , a la siguiente función de dos variables:
+Se denomina linealización de f en el punto P0 = (x0 , y0 ), o también **polinomio de Taylor de primer orden alrededor de P0**, a la siguiente función de dos variables:
 
 ![Pasted image 20261107143212.png](<../Imágenes/Pasted image 20261107143212.png>)
 

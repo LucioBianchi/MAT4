@@ -13,6 +13,7 @@
 - Propiedad conmutativa
 - Elemento neutro: 0
 - Ley de Monotonı́a de la suma: Dados tres números enteros a, b y c,vale que si a ≤ b entonces a + c ≤ b + c.
+
 ### Resta
 
 la resta de dos enteros a − b se realiza sumando el opuesto del entero que quiero restar,
@@ -22,6 +23,7 @@ Multiplicación:
 - Propiedad conmutativa
 - Elemento neutro: 1
 - Ley de Monotonı́a del producto: Dados números enteros a, b,vale que si a ≤ b entonces a.c ≤ b.c si c es positivo y a.c ≥ b.c si c es un número negativo .
+
 ### Propiedad distributiva
 
 a(b + c) = ab + ac
@@ -29,13 +31,13 @@ a(b + c) = ab + ac
 ### Divisibilidad en Z
 
 a = b.c -> propiedades básicas:
-    • a|a
-    • 1|a
-    • a|0
-    • a|b entonces a| − b, −a|b y −a| − b
-    • a|b entonces a|bc
-    • a|b y b|c entonces a|c
-    • a|b y a|c entonces a|b + c
+- a|a
+- 1|a
+- a|0
+- a|b entonces a| − b, −a|b y −a| − b
+- a|b entonces a|bc
+- a|b y b|c entonces a|c
+- a|b y a|c entonces a|b + c
 
 ### Algoritmo de la División
 
