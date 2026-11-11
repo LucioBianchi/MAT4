@@ -1,6 +1,7 @@
 *Relación binaria:* Dados dos conjuntos no vacı́os A y B, una relación binaria definida entre los mismos es
 un subconjunto del *producto cartesiano A × B*, caracterizado por alguna propiedad común a sus
 elementos
+
 ![Pasted image 20261107170532.png](<../Imágenes/Pasted image 20261107170532.png>)
 
 *Dominio e Imagen de una Relación:*
@@ -9,16 +10,18 @@ elementos
 
 *Relación Inversa:* Sea R una relación de A en B. Se llama relación inversa de R al subconjunto de B × A
 definido por:
+
 ![Pasted image 20261107170629.png](<../Imágenes/Pasted image 20261107170629.png>)
 
 *Composición:* Dadas las relaciones R en A × B y S en B × C se puede construir la relación composición
+
 ![Pasted image 20261107170643.png](<../Imágenes/Pasted image 20261107170643.png>)
 
 *Propiedades:*
-	• *Reflexividad*: R será reflexiva si para todo x ∈ A vale que xRx
-	• *Simetrı́a*: R será simétrica si para todo x, y en A vale que xRy implica yRx
-	• *Antisimetrı́a*: R será antisimétrica si para todo x, y en A vale que xRy e yRx implican que x = y
-	• *Transitividad*: R será transitiva si para todo x, y, z en A vale que xRy e yRz implican que xRz
+    • *Reflexividad*: R será reflexiva si para todo x ∈ A vale que xRx
+    • *Simetrı́a*: R será simétrica si para todo x, y en A vale que xRy implica yRx
+    • *Antisimetrı́a*: R será antisimétrica si para todo x, y en A vale que xRy e yRx implican que x = y
+    • *Transitividad*: R será transitiva si para todo x, y, z en A vale que xRy e yRz implican que xRz
 
 *Relaciones de Orden:* 
 - Una relación binaria R definida sobre un conjunto A es un *preorden* en A si es reflexiva y transitiva. 
@@ -32,6 +35,7 @@ Si todos los elementos de A son comparables dos a dos entonces se dice que A est
 *Conjuntos Ordenados*: Un conjunto A junto con un orden (parcial/total) R es un conjunto ordenado. (conjunto parcialmente/totalmente ordenado).
 
 *Diagramas de Hasse:*
+
 ![Pasted image 20261107171019.png](<../Imágenes/Pasted image 20261107171019.png>)
 
 *Relaciones de Equivalencia:* Diremos que una relación R definida sobre un conjunto A reflexiva, simétrica y transitiva es una relación de equivalencia (ó que es un equivalencia en A)

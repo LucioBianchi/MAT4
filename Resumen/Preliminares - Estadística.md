@@ -3,10 +3,12 @@
 Las variables aleatorias se *clasifican* según su rango (o imagen): variable aleatoria *discreta* o variable aleatoria *continua*
 
 *Esperanza*: La esperanza, valor esperado o valor medio de una variable aleatoria X se puede definir informalmente como el promedio ponderado de los valores del rango de la variable
+
 ![Pasted image 20261107120810.png](<../Imágenes/Pasted image 20261107120810.png>)
 
 *Varianza*: Mientras que la esperanza de una v.a. determina dónde está centrada la distribución de probabil idad, la varianza mide cuán dispersos o “alejados” están los valores de la variable con respecto
 a su esperanza
+
 ![Pasted image 20261107120841.png](<../Imágenes/Pasted image 20261107120841.png>)
 
 *Estadı́sticos y Estimación puntual*: en los problemas de inferencia estadı́stica es poco práctico o imposible analizar la totalidad de las observaciones, es decir, toda la *población*. En ese caso el investigador debe
@@ -23,11 +25,16 @@ Una *estimación puntual* de un parámetro θ es un número único que puede ser
 seleccionando un estadı́stico apropiado y calculando su valor con los datos muestrales dados. El estadı́stico seleccionado se llama estimador puntual de θ y se lo suele anotar θ̂.
 
 - Media o promedio muestral
-	![Pasted image 20261107121205.png](<../Imágenes/Pasted image 20261107121205.png>)
+
+    ![Pasted image 20261107121205.png](<../Imágenes/Pasted image 20261107121205.png>)
+
 - Varianza muestral
-	![Pasted image 20261107121214.png](<../Imágenes/Pasted image 20261107121214.png>)
+
+    ![Pasted image 20261107121214.png](<../Imágenes/Pasted image 20261107121214.png>)
+
 - Desviación estandar muestral
-	![Pasted image 20261107121221.png](<../Imágenes/Pasted image 20261107121221.png>)
+
+    ![Pasted image 20261107121221.png](<../Imágenes/Pasted image 20261107121221.png>)
 
 Un estimador puntual θ̂ es un *estimador insesgado* de θ si E(θ̂ )= θ con todo valor posible de θ. Si θ̂ no es insesgado, la diferencia E(θ̂) − θ se conoce como
 el sesgo de θ̂.
