@@ -1,0 +1,481 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage{lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{babel}
+\babelprovide[import,main]{spanish}
+\usepackage{amsmath,amssymb,booktabs}
+\usepackage[margin=18mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+
+\DeclareMathOperator{\rg}{rg}
+\DeclareMathOperator{\im}{Im}
+\DeclareMathOperator{\dom}{Dom}
+\DeclareMathOperator{\mcd}{mcd}
+\DeclareMathOperator{\mcm}{mcm}
+\DeclareMathOperator{\gen}{gen}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\EE}{EE}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\E}{\mathbb E}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\apunte}[2]{\href[page=#1]{../Teoría Merged.pdf}{#2}}
+\newcommand{\fuente}[1]{\par\noindent\emph{Apunte de teoría, #1.}\par}
+\newcommand{\clave}[1]{\par\noindent\textbf{#1.}\enspace\ignorespaces}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+
+\begin{document}
+
+{\LARGE\bfseries Matemática IV · Formulario y guía de ejercicios}\par
+\hyperref[sec:calculo]{1. Cálculo multivariable}
+\quad\hyperref[sec:regresion]{2. Regresión lineal}
+\quad\hyperref[sec:relaciones]{3. Relaciones y números}\par
+\hyperref[sec:algebra]{4. Álgebra lineal}
+\quad\hyperref[sec:estructuras]{5. Estructuras algebraicas}
+
+\section{Cálculo multivariable}\label{sec:calculo}
+\fuente{\apunte{118}{pp. 118--156}, con preliminares en \apunte{64}{pp. 64--75} y \apunte{86}{pp. 86--97}}
+
+\subsection{Dominio, niveles, límites y continuidad}
+\clave{Hallar dominio, imagen y niveles}
+Intersectá las restricciones de cada expresión. Una raíz par exige radicando $\ge0$, un logaritmo argumento $>0$ y un denominador valor $\ne0$. La imagen es $\{f(P):P\in D\}$. Para hallar una curva o superficie de nivel, resolvé $f(P)=c$ dentro de $D$. La gráfica de $f(x,y)$ es $z=f(x,y)$ sobre $D$.
+
+\clave{Calcular o refutar un límite}
+Si $P$ es punto de acumulación de $D$, $f(X)\to L$ cuando $X\to P$ si para todo $\varepsilon>0$ existe $\delta>0$ tal que $X\in D$ y $0<\norm{X-P}<\delta$ implican $|f(X)-L|<\varepsilon$. Con límites finitos valen las reglas de suma, producto por constante, producto y cociente (con límite del denominador no nulo). Si el denominador tiende a $0$ y el numerador a un valor no nulo, el cociente carece de límite finito.
+\begin{enumerate}\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
+\item Sustituí si la expresión es continua en $P$. En otros casos, simplificá y buscá un candidato $L$.
+\item Para refutar, probá ejes, rectas o curvas que equilibren las potencias. Dos caminos con límites distintos, o uno sin límite, descartan el límite. Por ejemplo, $xy/(x^2+y^2)$ da $0$ sobre $y=0$ y $1/2$ sobre $y=x$ al acercarse al origen. Los caminos o límites iterados que coinciden sólo dan un candidato.
+\item Para probar, usá encaje: si $g\le f\le h$ y $g,h\to L$, entonces $f\to L$. Con $x=a+r\cos\theta$, $y=b+r\sin\theta$ y $P=(a,b)$, buscá $|f-L|\le g(r)\to0$ uniformemente en $\theta$. También sirven $|x-a|,|y-b|\le r$.
+\end{enumerate}
+\clave{Continuidad y empalmes}
+Exigí $f(P)$ definida y $\lim_{X\to P}f(X)=f(P)$. Si hay parámetros, igualá el límite al valor de la rama que contiene $P$. Sumas, productos, cocientes con divisor no nulo y composiciones de funciones continuas conservan continuidad donde están definidos. Polinomios, racionales, radicales, trigonométricas, exponenciales y logaritmos son continuos en su dominio.
+
+\subsection{Parciales, diferenciabilidad y aproximación}
+\clave{Calcular las parciales}
+Derivá fijando las demás variables. En empalmes, aplicá la definición.
+\[
+f_x(a,b)=\lim_{h\to0}\frac{f(a+h,b)-f(a,b)}h,\qquad
+f_y(a,b)=\lim_{k\to0}\frac{f(a,b+k)-f(a,b)}k.
+\]
+\clave{Decidir diferenciabilidad en un punto interior}
+Si $f$ es diferenciable, es continua y existen todas sus parciales en $P$. Si las parciales existen cerca de $P$ y son continuas en $P$, hay diferenciabilidad. Si el criterio no decide, calculá las parciales en $P$ y evaluá
+\[
+\lim_{(h,k)\to(0,0)}
+\frac{f(a+h,b+k)-f(a,b)-f_x(a,b)h-f_y(a,b)k}{\sqrt{h^2+k^2}}.
+\]
+La condición es que el límite valga $0$. Para probarlo, acotá el valor absoluto. Para refutarlo, encontrá un camino en que falle. Las sumas, los productos por constantes, los productos y los cocientes con divisor no nulo conservan diferenciabilidad.
+
+\clave{Plano tangente y linealización}
+Para $f$ diferenciable, calculá $f(P)$ y las parciales en $P$.
+\[
+L(x,y)=f(a,b)+f_x(a,b)(x-a)+f_y(a,b)(y-b).
+\]
+El plano es $z=L(x,y)$ y $f(x,y)\approx L(x,y)$ para $(x,y)$ cercano a $P$. En más variables, el término lineal es $\nabla f(P)\cdot(X-P)$.
+
+\clave{Derivada direccional y crecimiento}
+La dirección del punto $P$ al punto $Q$ es $Q-P$. Dado $v\ne0$, normalizá con $u=v/\norm v$ y calculá
+\[
+D_u f(P)=\lim_{t\to0}\frac{f(P+tu)-f(P)}t
+\quad\overset{f\text{ diferenciable}}{=}\quad\nabla f(P)\cdot u,
+\qquad \nabla f=(f_x,f_y).
+\]
+Si $\nabla f(P)\ne0$, las direcciones de máxima y mínima tasa son $\pm\nabla f(P)/\norm{\nabla f(P)}$, con tasas $\pm\norm{\nabla f(P)}$. Cuando $\nabla f(P)=0$ y $f$ es diferenciable, todas las direccionales valen $0$.
+
+\subsection{Extremos y optimización}
+\clave{Buscar y clasificar extremos}
+En el interior, resolvé $f_x=f_y=0$ y agregá los puntos del dominio donde falte alguna parcial. Para un punto estacionario, con segundas parciales continuas en un entorno, Clairaut da $f_{xy}=f_{yx}$. Con $\Delta=f_{xx}f_{yy}-f_{xy}^2$ evaluado en el punto:
+\[
+\begin{array}{c|c}
+\Delta>0,\ f_{xx}>0 & \text{mínimo local estricto}\\
+\Delta>0,\ f_{xx}<0 & \text{máximo local estricto}\\
+\Delta<0 & \text{punto silla}\\
+\Delta=0 & \text{criterio inconcluso}
+\end{array}
+\]
+Si el criterio no decide o no aplica, estudiá el signo de $f(X)-f(P)$ en el entorno. Para extremos absolutos con $f$ continua en un compacto, agregá la frontera: restringí $f$ a cada tramo, incluí sus extremos y vértices, y compará todos los valores.
+
+\clave{Descenso del gradiente}
+Elegí $P_0$, paso $\eta>0$ y tolerancia $\varepsilon>0$. Iterá $P_{j+1}=P_j-\eta\nabla f(P_j)$ y detenete cuando $|f(P_{j+1})-f(P_j)|<\varepsilon$. En una variable usá $f'$ en lugar de $\nabla f$. El resultado depende del paso y del punto de partida.
+
+\subsection{Preliminares de cálculo y geometría}
+\clave{Límites y derivadas de una variable}
+En un punto con aproximación por ambos lados, igualá los límites laterales finitos. Ante una indeterminación, factorizá, racionalizá o usá un límite clásico. Tomá ángulos en radianes y $b>0$.
+\[
+\begin{gathered}
+\lim_{x\to0}\frac{\sin x}{x}=1,\quad
+\lim_{x\to0}\frac{1-\cos x}{x}=0,\quad
+\lim_{x\to0}\frac{\ln(1+x)}x=1,\quad
+\lim_{x\to0}\frac{e^{kx}-1}x=k,\quad
+\lim_{x\to0}\frac{b^{kx}-1}x=k\ln b,\\
+\lim_{x\to\infty}(1+1/x)^x=\lim_{t\to0}(1+t)^{1/t}=e,
+\qquad f'(a)=\lim_{h\to0}\frac{f(a+h)-f(a)}h .
+\end{gathered}
+\]
+En un empalme, igualá ambos laterales del cociente incremental. Derivabilidad implica continuidad. La recta tangente es $y=f(a)+f'(a)(x-a)$.
+\[
+\begin{aligned}
+(c)'&=0,& (x^r)'&=rx^{r-1},& (cf\pm g)'&=cf'\pm g',\\
+(fg)'&=f'g+fg',& (f/g)'&=(f'g-fg')/g^2,& (f\circ g)'&=(f'\circ g)g',\\
+(\sin x)'&=\cos x,& (\cos x)'&=-\sin x,& (\tan x)'&=1/\cos^2 x,\\
+(\ln x)'&=1/x,& (e^x)'&=e^x,& (b^x)'&=b^x\ln b .
+\end{aligned}
+\]
+Trabajá en el dominio de cada regla ($g\ne0$ y $x>0$ para potencias reales arbitrarias). Para extremos interiores, buscá $f'=0$ o $f'$ inexistente. Si $f$ es continua, el cambio de signo de $f'$ de $+$ a $-$ da máximo y de $-$ a $+$ da mínimo. En un intervalo cerrado y acotado, $f$ continua alcanza extremos absolutos en algún candidato interior o extremo del intervalo.
+
+\clave{Curvas y superficies de referencia}
+Recta $y=mx+b$ o $x=h$, parábola $y=A(x-h)^2+k$ o $x=A(y-k)^2+h$, circunferencia $(x-h)^2+(y-k)^2=r^2$, elipse $((x-h)/a)^2+((y-k)/b)^2=1$. En el espacio, plano $Ax+By+Cz+D=0$, esfera $\norm{X-P}^2=r^2$, elipsoide al sumar $((z-l)/c)^2$ al primer miembro de la elipse, y paraboloide $z-l=(x-h)^2+(y-k)^2$. Para norma, producto escalar y ángulo, véase la unidad~\ref{sec:algebra}.
+
+\section{Regresión lineal}\label{sec:regresion}
+\fuente{\apunte{157}{pp. 157--187}, con preliminares en \apunte{76}{pp. 76--85}}
+
+\subsection{Preliminares de estadística}
+\clave{Variables aleatorias, media y varianza}
+Para $X$ discreta, $p(x)=P(X=x)$. Para $X$ continua con densidad $f$, $P(a\le X\le b)=\int_a^b f(x)\,dx$.
+\[
+\mu=\E[X]=\sum_x xp(x)\text{ o }\int_{\R}xf(x)\,dx,\qquad
+\sigma^2=\Var(X)=\E[(X-\mu)^2]=\E[X^2]-\mu^2.
+\]
+$\E[aX+b]=a\mu+b$ y $\Var(aX+b)=a^2\sigma^2$. La esperanza es lineal y la varianza se suma para variables independientes. Un estadístico es una función de la muestra. Si estima $\theta$, su sesgo es $\E[\hat\theta]-\theta$.
+\[
+\bar X=\frac1n\sum_iX_i,\quad
+S^2=\frac{\sum_i(X_i-\bar X)^2}{n-1},\quad S=\sqrt{S^2},\qquad
+\E[\bar X]=\mu,\quad\Var(\bar X)=\sigma^2/n,\quad\E[S^2]=\sigma^2.
+\]
+Estas identidades muestrales usan observaciones independientes e idénticamente distribuidas y varianza finita. En general $\E[S]\le\sigma$.
+
+\clave{Construir un IC para la media}
+Con una muestra aleatoria de una población normal, usá $\bar x\pm z_{1-\alpha/2}\,\sigma/\sqrt n$ si $\sigma$ es conocida, o $\bar x\pm t_{1-\alpha/2,n-1}\,s/\sqrt n$ si la estimás. El nivel $1-\alpha$ es la cobertura a largo plazo del procedimiento. Los subíndices $q$ de $z_q,t_{q,\nu}$ indican cuantiles acumulados y $\nu$ indica los grados de libertad.
+
+\clave{Hacer un contraste}
+Planteá $H_0,H_a$ y elegí $\alpha$. Calculá el estadístico y el valor $p$ con las colas correspondientes a $H_a$ bajo $H_0$. Rechazá $H_0$ si $p\le\alpha$. Error I es rechazar una $H_0$ verdadera, con probabilidad controlada por $\alpha$. Error II es no rechazar una $H_0$ falsa. Si $\beta$ es su probabilidad para una alternativa dada, la potencia es $1-\beta$.
+
+\subsection{Ajuste simple y diagnóstico}
+\clave{Modelo}
+$Y_i=\beta_0+\beta_1x_i+\varepsilon_i$, con predictores fijos y errores independientes de media $0$ y varianza común $\sigma^2$. Para inferencia exacta por $t$, asumí además $\varepsilon_i\sim N(0,\sigma^2)$. Así $\E[Y_i\mid x_i]=\beta_0+\beta_1x_i$ y $\Var(Y_i\mid x_i)=\sigma^2$.
+
+\clave{Ajustar por mínimos cuadrados}
+Para minimizar $\sum_i(y_i-b_0-b_1x_i)^2$, calculá las medias y las sumas centradas $S_{uv}$ con $u,v\in\{x,y\}$. Si $S_{xx}>0$, aplicá
+\[
+\begin{aligned}
+S_{uv}&=\sum_i(u_i-\bar u)(v_i-\bar v)=\sum_i u_i v_i-n\bar u\bar v,\\
+\hat\beta_1&=S_{xy}/S_{xx},&\hat\beta_0&=\bar y-\hat\beta_1\bar x,\\
+\hat y_i&=\hat\beta_0+\hat\beta_1x_i,& e_i&=y_i-\hat y_i .
+\end{aligned}
+\]
+La recta pasa por $(\bar x,\bar y)$ y $\sum_i e_i=\sum_i x_i e_i=0$. La pendiente expresa el cambio estimado en $y$ por unidad de $x$.
+
+\clave{Medir error y calidad de ajuste}
+Con intercepto, $\mathrm{STC}=\mathrm{SCR}+\mathrm{SCE}$. Calculá
+\[
+\begin{aligned}
+\mathrm{STC}&=\sum_i(y_i-\bar y)^2=S_{yy},&
+\mathrm{SCR}&=\sum_i(\hat y_i-\bar y)^2,\\
+\mathrm{SCE}&=\sum_i e_i^2=S_{yy}-S_{xy}^2/S_{xx},&
+s^2&=\hat\sigma^2=\mathrm{SCE}/(n-2),\\
+R^2&=1-\mathrm{SCE}/\mathrm{STC}=\mathrm{SCR}/\mathrm{STC},&
+r&=S_{xy}/\sqrt{S_{xx}S_{yy}}.
+\end{aligned}
+\]
+Para $s^2$ se exige $n>2$, y para $R^2$ y $r$, $S_{yy}>0$. $R^2\in[0,1]$ es la proporción de variabilidad explicada. En el ajuste simple con intercepto, $R^2=r^2$ y $r\in[-1,1]$ mide el sentido y la intensidad de la asociación lineal.
+
+\subsection{Inferencia y predicción en el modelo simple}
+\clave{Elegir centro y error estándar}
+Usá $\nu=n-2$, $s=\sqrt{\mathrm{SCE}/\nu}$, $h_*=1/n+(x_*-\bar x)^2/S_{xx}$ y $\hat y_*=\hat\beta_0+\hat\beta_1x_*$.
+\[
+\begin{array}{lll}
+\toprule
+\text{Cantidad} & \text{Centro} & \text{Error estándar}\\
+\midrule
+\text{Pendiente }\beta_1 & \hat\beta_1 & s/\sqrt{S_{xx}}\\
+\text{Ordenada }\beta_0 & \hat\beta_0 & s\sqrt{1/n+\bar x^2/S_{xx}}\\
+\text{Respuesta media en }x_* & \hat y_* & s\sqrt{h_*}\\
+\text{Nueva observación en }x_* & \hat y_* & s\sqrt{1+h_*}\\
+\bottomrule
+\end{array}
+\]
+Los coeficientes y la respuesta media se estiman sin sesgo. Las varianzas respectivas de los estimadores y del error de predicción salen al sustituir $s$ por $\sigma$ y elevar al cuadrado. La nueva observación se supone independiente de los datos de ajuste.
+
+\clave{Construir un intervalo o contrastar un coeficiente}
+Para un intervalo bilateral de nivel $1-\alpha$, calculá $\text{centro}\pm t_{1-\alpha/2,\nu}\cdot\EE$. En la última fila resulta un intervalo de predicción. Para $H_0\colon\beta_j=b$, usá $T=(\hat\beta_j-b)/\EE(\hat\beta_j)$, con ley $t_\nu$ bajo $H_0$. Rechazá si $|T|>t_{1-\alpha/2,\nu}$ en bilateral, si $T>t_{1-\alpha,\nu}$ para $H_a\colon \beta_j>b$ o si $T<-t_{1-\alpha,\nu}$ para $H_a\colon \beta_j<b$.
+
+\subsection{Regresión múltiple}
+\clave{Ajustar con $k$ predictores}
+Armá $X$ con filas $(1,x_{i1},\dots,x_{ik})$ y escribí $y=X\beta+\varepsilon$. Mínimos cuadrados minimiza $\norm{y-Xb}^2$. Resolvé $X^TX\hat\beta=X^Ty$ (ecuaciones normales). Si $X$ tiene rango columna completo,
+\[
+\hat\beta=(X^TX)^{-1}X^Ty,\qquad
+\hat y=X\hat\beta,\qquad e=y-\hat y,\qquad X^Te=0 .
+\]
+Para predecir en $x_*=(1,x_{*1},\dots,x_{*k})^T$, calculá $x_*^T\hat\beta$. Con $n>k+1$, calculá SCE, STC y $R^2$ como antes y aplicá
+\[
+\hat\sigma^2=\frac{\mathrm{SCE}}{n-k-1},\qquad
+R^2_{\mathrm{aj}}
+=1-\frac{\mathrm{SCE}/(n-k-1)}{\mathrm{STC}/(n-1)}
+=1-(1-R^2)\frac{n-1}{n-k-1}.
+\]
+La correlación múltiple es $\sqrt{R^2}$ cuando la respuesta y los valores ajustados tienen variación. Para estos indicadores se usan las expresiones corregidas del resumen completo (véase \apunte{187}{p. 187} del apunte).
+
+\section{Relaciones entre conjuntos y teoría de números}\label{sec:relaciones}
+\fuente{\apunte{188}{pp. 188--247}, con preliminares en \apunte{98}{pp. 98--117}}
+
+\subsection{Lógica y conjuntos}
+\clave{Tablas, equivalencias y demostraciones}
+$\neg p$ invierte el valor de verdad. $p\land q$ exige ambos verdaderos, $p\lor q$ al menos uno y $p\oplus q$ exactamente uno. Para armar una tabla, recorré las $2^n$ asignaciones de $n$ proposiciones y evaluá de adentro hacia afuera.
+\[
+\begin{gathered}
+p\Rightarrow q\equiv\neg p\lor q\equiv(\neg q\Rightarrow\neg p),\qquad
+\neg(p\Rightarrow q)\equiv p\land\neg q,\\
+(p\Leftrightarrow q)\equiv(p\Rightarrow q)\land(q\Rightarrow p),\qquad
+\neg(p\land q)\equiv\neg p\lor\neg q,\quad
+\neg(p\lor q)\equiv\neg p\land\neg q,\\
+\neg(\forall x\in A,\ P(x))\equiv\exists x\in A,\ \neg P(x),\qquad
+\neg(\exists x\in A,\ P(x))\equiv\forall x\in A,\ \neg P(x).
+\end{gathered}
+\]
+Valen la doble negación $\neg\neg p\equiv p$ y las leyes conmutativas, asociativas y distributivas para $\land$ y $\lor$. Para una implicación, usá prueba directa o contrarrecíproca. Su recíproca es $q\Rightarrow p$. Para un bicondicional, probá ambos sentidos. Para un universal, tomá un elemento arbitrario o, para refutarlo, exhibí un contraejemplo. Para un existencial, exhibí un testigo.
+
+\clave{Operar con conjuntos}
+$A\subseteq B\iff (x\in A\Rightarrow x\in B)$ para todo $x$. Para igualdad, probá doble inclusión. Traducí $\cup$ como «o» y $\cap$ como «y». Si $U$ es el universo, $A^c=U\setminus A$, $A\setminus B=A\cap B^c$, $(A\cup B)^c=A^c\cap B^c$ y $(A\cap B)^c=A^c\cup B^c$. Unión e intersección son conmutativas, asociativas y distributivas una respecto de la otra. $\mathcal P(A)=\{B:B\subseteq A\}$ tiene $2^{|A|}$ elementos si $A$ es finito. $A\times B=\{(a,b):a\in A,\ b\in B\}$.
+
+\subsection{Relaciones, órdenes y equivalencias}
+\clave{Representar, invertir y componer}
+Una relación $n$-aria es un subconjunto de un producto cartesiano de $n$ conjuntos. Para $R\subseteq A\times B$,
+\[
+aRb\iff(a,b)\in R,\quad
+\dom R=\{a\in A:\exists b\in B,\ aRb\},\quad
+\im R=\{b\in B:\exists a\in A,\ aRb\}.
+\]
+En conjuntos finitos, listá los pares que cumplen la regla, dibujá las flechas o poné $M_{ij}=1$ si $a_iRb_j$ y $0$ en otro caso. Las filas y columnas con algún $1$ dan dominio e imagen. Invertí los pares para $R^{-1}$ (o transponé la matriz). Si $S\subseteq B\times C$, $a(S\circ R)c\iff\exists b\in B:\ aRb\land bSc$. Buscá caminos de dos pasos, primero por $R$ y luego por $S$.
+
+\clave{Clasificar una relación sobre $A$}
+Verificá las condiciones para todos los elementos de $A$. Para descartar una propiedad, buscá el patrón de fallo de la última columna.
+\[
+\begin{array}{lll}
+\toprule
+\text{Propiedad} & \text{Condición} & \text{Contraejemplo}\\
+\midrule
+\text{Reflexiva} & aRa & \text{Falta un par diagonal}\\
+\text{Simétrica} & aRb\Rightarrow bRa & \text{Un par carece de su inverso}\\
+\text{Antisimétrica} & aRb\land bRa\Rightarrow a=b & \text{Un par mutuo con }a\ne b\\
+\text{Transitiva} & aRb\land bRc\Rightarrow aRc & \text{Falta el cierre de una cadena}\\
+\bottomrule
+\end{array}
+\]
+Preorden: reflexiva y transitiva. Orden parcial: además antisimétrica. Orden total: además todo par es comparable ($aRb$ o $bRa$). En el orden producto, $x\le y$ si $x_i\le_i y_i$ para todo $i$. En el lexicográfico, compará la primera coordenada distinta, o identificá las tuplas si todas coinciden.
+
+\clave{Construir Hasse y leer extremos}
+En un orden finito, poné $a$ debajo de $b$ y uní sólo las cubiertas $a<b$ sin un elemento intermedio. Recuperá el orden estricto siguiendo cadenas ascendentes. Los maximales carecen de un elemento mayor y los minimales carecen de uno menor. El máximo, si existe, es mayor o igual que todos, y el mínimo es menor o igual que todos.
+Para $B\subseteq A$, listá las $u\in A$ con $b\le u$ para todo $b\in B$ (cotas superiores) o con $u\le b$ (inferiores). El supremo es la menor de las superiores, si existe, y el ínfimo la mayor de las inferiores, si existe. Un reticulado tiene ambos para cada par.
+
+\clave{Hallar clases, cociente y partición}
+Una equivalencia es reflexiva, simétrica y transitiva. Calculá $[a]=\{x\in A:xRa\}$ y agrupá las clases repetidas usando $[a]=[b]\iff aRb$. El cociente $A/R=\{[a]:a\in A\}$ es una partición de $A$ en bloques no vacíos, disjuntos y cuya unión es $A$. Toda partición induce la equivalencia de pertenecer al mismo bloque.
+
+\clave{Congruencia}
+Para $m\ge1$, $a\equiv b\pmod m\iff m\mid(a-b)\iff a$ y $b$ tienen el mismo resto al dividir por $m$. La clase es $[a]=a+m\Z$ y el cociente tiene representantes $0,\ldots,m-1$. Las operaciones aparecen en la unidad~\ref{sec:estructuras}.
+
+\subsection{Enteros, divisibilidad y ecuaciones diofánticas}
+\clave{Propiedades de los enteros y la divisibilidad}
+Suma y producto son asociativos y conmutativos, con neutros $0$ y $1$. $a-b=a+(-b)$ y $a(b+c)=ab+ac$. Sumar preserva el orden. Multiplicar por un positivo lo preserva y por un negativo lo invierte. Para $a\ne0$, $a\mid b\iff b=ak$ con $k\in\Z$. Todo $a\ne0$ divide a $a$ y a $0$, y $\pm1$ dividen a todo entero. Para demostrar divisibilidad, usá esa escritura. De $a\mid b$ y $a\mid c$ se sigue $a\mid(ub+vc)$ para $u,v\in\Z$. De $a\mid b$ y $b\mid c$ se sigue $a\mid c$. Si $a\mid b$ y $b\mid a$ con ambos no nulos, $|a|=|b|$.
+
+\clave{Dividir y cambiar de base}
+Para $b\ne0$, hay únicos $q,r\in\Z$ con $a=bq+r$ y $0\le r<|b|$. Para pasar un natural positivo a base $b\ge2$, dividí sucesivamente el cociente por $b$ hasta obtener $0$ y leé los restos en orden inverso. Volvé a decimal con $(c_k\dots c_0)_b=\sum_{i=0}^k c_i b^i$.
+
+\clave{Primalidad, criba y factorización}
+Un entero positivo $n>1$ es primo si sus únicos divisores positivos son $1$ y $n$. Para decidirlo, buscá divisores primos hasta $\sqrt n$. Para generar los primos hasta $N$, partí de $2,\dots,N$ y tachá desde $p^2$ los múltiplos de cada $p$ aún sin tachar, mientras $p^2\le N$. Todo $|a|>1$ tiene factorización única en primos positivos, salvo el orden. Para factorizar, dividí repetidamente por los primos encontrados y registrá sus exponentes.
+
+\clave{MCD, MCM y Bézout}
+El MCD $d>0$ de $a,b$ no ambos cero divide a ambos y es múltiplo de todo divisor común. Son coprimos si $d=1$. Siempre $\mcd(a/d,b/d)=1$. Para $a,b\ne0$, el MCM es el menor múltiplo común positivo y $d\mcm(a,b)=|ab|$. En factorizaciones, tomá los exponentes mínimos para el MCD y máximos para el MCM. Si son coprimos y ambos dividen a $c$, entonces $ab\mid c$. Si $\mcd(a,b)=1$ y $a\mid bc$, entonces $a\mid c$.
+
+\clave{Euclides extendido y $ax+by=c$}
+Partí de $(A,B)=(|a|,|b|)$ y repetí $(A,B)\gets(B,A\bmod B)$ mientras $B\ne0$. El último $A$ es $d=\mcd(a,b)$. Sustituí los restos hacia atrás y ajustá signos para escribir $au+bv=d$. Si $d\nmid c$, no hay solución entera. Si $d\mid c$,
+\[
+(x_0,y_0)=(cu/d,cv/d),\qquad
+(x,y)=(x_0+(b/d)t,\ y_0-(a/d)t),\quad t\in\Z.
+\]
+Si $a=b=0$, cualquier par sirve para $c=0$ y el sistema es incompatible para $c\ne0$.
+
+\subsection{Racionales, irracionales y complejos}
+\clave{Calcular con fracciones y probar irracionalidad}
+$\Q=\{a/b:a,b\in\Z,\ b\ne0\}$. La igualdad $a/b=c/d$ equivale a $ad=bc$. Con denominadores positivos, usá la misma comparación cruzada para el orden. Simplificá dividiendo por el MCD.
+\[
+\frac ab\pm\frac cd=\frac{ad\pm bc}{bd},\qquad
+\frac ab\frac cd=\frac{ac}{bd},\qquad
+\frac{a/b}{c/d}=\frac{ad}{bc}\quad(c\ne0).
+\]
+Entre racionales $r<s$ está $(r+s)/2$. Si $x\in\R\setminus\Q$ y $r\in\Q$, son irracionales $x\pm r$ y $1/x$, y también $rx,x/r,r/x$ si $r\ne0$. Dos irracionales pueden dar un racional al operar. Para una prueba por contradicción, suponé una fracción reducida y deducí que numerador y denominador tienen un factor común.
+
+\clave{Operar en forma binómica}
+$z=a+bi$, $i^2=-1$, $\Re z=a$, $\Im z=b$, $\bar z=a-bi$ y $|z|=\sqrt{a^2+b^2}$. Igualdad, suma y resta son por componentes, $z\bar z=|z|^2$ e $i^k=i^{k\bmod 4}$.
+\[
+(a+bi)(c+di)=(ac-bd)+(ad+bc)i,\qquad
+z^{-1}=\frac{\bar z}{|z|^2},\qquad
+\frac{z_1}{z_2}=\frac{z_1\bar z_2}{|z_2|^2}.
+\]
+Para el inverso y cociente, el denominador debe ser no nulo.
+
+\clave{Pasar a polar, calcular potencias y raíces}
+Si $z\ne0$, calculá $r=|z|$ y elegí $\theta$ en el cuadrante de $(a,b)$ con $\cos\theta=a/r$ y $\sin\theta=b/r$. Los argumentos difieren en múltiplos de $2\pi$. Por Euler, $z=r(\cos\theta+i\sin\theta)=re^{i\theta}$.
+\[
+\begin{aligned}
+z_1z_2&=r_1r_2e^{i(\theta_1+\theta_2)},&
+z_1/z_2&=(r_1/r_2)e^{i(\theta_1-\theta_2)},\\
+z^n&=r^ne^{in\theta},&
+w_k^n=z\quad&\Longleftrightarrow\quad
+w_k=r^{1/n}e^{i(\theta+2\pi k)/n},\quad k=0,\dots,n-1 .
+\end{aligned}
+\]
+Para raíces, $n\ge1$ entero. Si $z=0$, la única raíz es $0$. Volvé a binómica con $a=r\cos\theta$, $b=r\sin\theta$.
+
+\pagebreak
+\section{Álgebra lineal}\label{sec:algebra}
+\fuente{\apunte{248}{pp. 248--274}, con preliminares en \apunte{1}{pp. 1--63} y \apunte{86}{pp. 86--97}}
+
+\subsection{Vectores, matrices y sistemas}
+\clave{Operar con vectores}
+Igualdad, suma, resta y producto por escalar se calculan por componentes. $e_i$ es el vector canónico con un $1$ en la posición $i$ y ceros en las demás. Usá $\overrightarrow{PQ}=Q-P$ y
+\[
+u\cdot v=\sum_i u_iv_i,\qquad
+\norm v=\sqrt{v\cdot v},\qquad
+d(P,Q)=\norm{Q-P},\qquad
+\norm{\lambda v}=|\lambda|\norm v .
+\]
+Para normalizar un vector no nulo, dividí por su norma. Para el ángulo entre dos vectores no nulos, calculá $\arccos((u\cdot v)/(\norm u\norm v))$. Ortogonalidad equivale a $u\cdot v=0$.
+
+\clave{Operar con matrices}
+Igualdad, suma y producto por escalar son entrada a entrada. Para $A$ de $m\times n$ y $B$ de $n\times p$, $(AB)_{ij}=\sum_{k=1}^n a_{ik}b_{kj}$ y $AB$ es de $m\times p$. El producto es asociativo y distributivo, y depende del orden. La nula tiene sólo ceros. En una diagonal, $a_{ij}=0$ para $i\ne j$. La identidad tiene además $a_{ii}=1$. En una triangular superior, $a_{ij}=0$ para $i>j$, y en una inferior, para $i<j$.
+\[
+\begin{gathered}
+(A^T)_{ij}=a_{ji},\quad(A^T)^T=A,\quad (A+B)^T=A^T+B^T,\quad
+(\lambda A)^T=\lambda A^T,\quad(AB)^T=B^TA^T,\\
+AA^{-1}=A^{-1}A=I,\qquad (AB)^{-1}=B^{-1}A^{-1}
+\quad\text{si }A,B\text{ son invertibles}.
+\end{gathered}
+\]
+
+\clave{Gauss--Jordan, rango e inversa}
+Usá intercambio de filas, $F_i\gets\lambda F_i$ con $\lambda\ne0$ o $F_i\gets F_i+\lambda F_j$ con $i\ne j$. Recorriendo de izquierda a derecha, elegí un pivote no nulo, llevalo a $1$ y anulá los demás elementos de su columna. Los pivotes avanzan a la derecha y las filas nulas quedan al final. El número de pivotes es el rango. Para invertir una matriz cuadrada, reducí $[A\mid I]$. Si queda $[I\mid B]$, $B=A^{-1}$. Si al bloque izquierdo le faltan pivotes, $A$ es singular.
+
+\clave{Resolver $Ax=b$ por filas}
+Reducí $[A\mid b]$ y aplicá Rouché--Frobenius. Con $n$ incógnitas reales y $r=\rg A$:
+\[
+\begin{array}{ll}
+\rg[A\mid b]>r & \text{incompatible (fila }[0\ \cdots\ 0\mid c],\ c\ne0\text{)}\\
+\rg[A\mid b]=r=n & \text{solución única}\\
+\rg[A\mid b]=r<n & \text{infinitas soluciones y }n-r\text{ parámetros}.
+\end{array}
+\]
+En casos compatibles, asigná parámetros a las incógnitas sin pivote y despejá las restantes. El homogéneo $Ax=0$ siempre admite $0$ y tiene soluciones no triviales si $r<n$. Con una particular $x_p$, la solución general de $Ax=b$ es $x_p+v$ con $Av=0$. Si $A$ es invertible, $x=A^{-1}b$.
+
+\clave{Sistemas con parámetros y problemas de enunciado}
+Si un pivote depende de un parámetro, separá los valores que lo anulan antes de dividir y recalculá los rangos para cada caso. En un problema de enunciado, nombrá las incógnitas, traducí cada condición a una ecuación y verificá que el resultado respete el contexto.
+
+\clave{Ecuaciones matriciales y cifrado por matrices}
+Con $A$ invertible, $AX=B$ da $X=A^{-1}B$ y $XA=B$ da $X=BA^{-1}$. Para el cifrado del anexo, asigná números a los símbolos y poné los bloques del mensaje como columnas de $M$. Con matriz de clave invertible $C$, cifrá $B=CM$ y recuperá $M=C^{-1}B$.
+
+\clave{Calcular determinantes}
+En $1\times1$, $\det[a]=a$. En $2\times2$, $\det A=ad-bc$. Para expandir por la fila $i$, usá $\det A=\sum_j(-1)^{i+j}a_{ij}\det A_{ij}$, donde $A_{ij}$ borra fila $i$ y columna $j$. También podés expandir por una columna. Elegí una con muchos ceros o triangularizá por filas. En una triangular, $\det A=\prod_i a_{ii}$. Intercambiar filas cambia el signo, multiplicar una fila por $\lambda$ multiplica el determinante por $\lambda$ y sumar un múltiplo de otra fila conserva el valor. Filas dependientes dan determinante $0$.
+\[
+\begin{gathered}
+\det I=1,\quad \det A^T=\det A,\quad \det(AB)=\det A\det B,\quad
+\det(\lambda A)=\lambda^n\det A,\\
+A\text{ invertible}\iff\det A\ne0\iff\rg A=n,\qquad
+\det(A^{-1})=1/\det A.
+\end{gathered}
+\]
+
+\subsection{Espacios vectoriales, bases y dimensión}
+\clave{Espacio vectorial y subespacio}
+Sobre un cuerpo $K$, $(V,+)$ es un grupo abeliano y se cumple
+\[
+\alpha(u+v)=\alpha u+\alpha v,\quad
+(\alpha+\beta)v=\alpha v+\beta v,\quad
+(\alpha\beta)v=\alpha(\beta v),\quad 1v=v .
+\]
+Además, $0_Kv=\alpha 0_V=0_V$ y $(-1)v=-v$. Para probar que $S\subseteq V$ es subespacio, verificá $0_V\in S$ y que $\alpha u+\beta v$ cumple la definición de $S$ para $u,v\in S$ y $\alpha,\beta\in K$. Para refutarlo, alcanza que falte el cero o una combinación. Las soluciones de $Ax=0$ son un subespacio.
+
+\clave{Decidir generación e independencia}
+El generado $\gen(v_1,\dots,v_r)=\{\sum_{i=1}^r c_i v_i:c_i\in K\}$ es el menor subespacio que contiene esos vectores. Armá $A=[v_1\ \cdots\ v_r]$ en coordenadas. Para pertenencia, resolvé $Ac=w$. Para generar todo un espacio de dimensión $n$, exigí $\rg A=n$. Para independencia lineal, exigí que $Ac=0$ sólo tenga la solución trivial ($\rg A=r$). Una solución no trivial da una relación de dependencia.
+
+\clave{Hallar base, dimensión y coordenadas}
+Una base es a la vez generadora e independiente. En dimensión $n$, más de $n$ vectores son dependientes, menos de $n$ no generan y con $n$ basta verificar una de las dos condiciones. La base de $\{0\}$ es vacía. Según cómo se dé el espacio:
+\begin{itemize}\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
+\item \textbf{Por generadores.} Reducí la matriz de columnas y elegí las columnas originales correspondientes a pivotes.
+\item \textbf{Por ecuaciones homogéneas.} Parametrizá la solución y tomá los vectores que multiplican los parámetros libres.
+\end{itemize}
+La dimensión es el número de vectores de la base. Para coordenadas $[v]_B$, resolvé $A_Bc=v$ con $A_B$ formada por las columnas de $B$. La solución es única. En espacios de polinomios o matrices, usá respectivamente coeficientes o entradas como coordenadas.
+
+\subsection{Transformaciones lineales}
+\clave{Probar linealidad y construir la matriz}
+Verificá $T(\alpha u+\beta v)=\alpha T(u)+\beta T(v)$ para todo $u,v,\alpha,\beta$. Para refutar, alcanza $T(0)\ne0$ o una combinación que falle. La identidad, la transformación nula y $T(x)=Ax$ son lineales. Para bases $B=(v_1,\dots,v_n)$ del dominio y $C$ del codominio, calculá las imágenes de $B$ y expresalas en $C$:
+\[
+[T]_{C\leftarrow B}=\bigl[\,[T(v_1)]_C\ \cdots\ [T(v_n)]_C\,\bigr],
+\qquad [T(v)]_C=[T]_{C\leftarrow B}[v]_B .
+\]
+
+\clave{Hallar núcleo e imagen y clasificar $T$}
+$\ker T=\{v:T(v)=0\}$ e $\im T=\{T(v):v\in V\}$ son subespacios. Para una matriz $A$ de $m\times n$, resolvé $Ax=0$ para el núcleo y tomá las columnas originales de pivote para la imagen. Si se usaron bases no canónicas, reconstruí los vectores del núcleo y de la imagen como combinaciones de las bases del dominio y del codominio, respectivamente.
+\[
+\dim V=\dim\ker T+\dim\im T,\qquad
+\dim\ker T=n-\rg A,\qquad \dim\im T=\rg A .
+\]
+En dimensión finita, $T$ es inyectiva si y sólo si $\ker T=\{0\}$ ($\rg A=n$) y sobreyectiva si y sólo si $\im T=W$ ($\rg A=m$). Es isomorfismo si cumple ambas. Una inyectiva preserva independencia y una sobreyectiva lleva generadores a generadores del codominio.
+
+\section{Estructuras algebraicas y aritmética modular}\label{sec:estructuras}
+\fuente{\apunte{275}{pp. 275--299}}
+
+\subsection{Operaciones, grupos y subgrupos}
+\clave{Clasificar una estructura}
+Una operación binaria cerrada $*\colon A\times A\to A$ da un grupoide. Agregá sucesivamente asociatividad $(a*b)*c=a*(b*c)$ para un semigrupo, neutro $a*e=e*a=a$ para un monoide e inversos $a*a^{-1}=a^{-1}*a=e$ para un grupo. Si $a*b=b*a$, el grupo es abeliano. Con tabla, comprobá clausura en las entradas, asociatividad por ternas y conmutatividad por simetría. La fila y la columna del neutro reproducen los encabezados. Para cada elemento, buscá un inverso que dé $e$ de ambos lados.
+
+\clave{Anillo, dominio y cuerpo}
+En un anillo, $(A,+)$ es abeliano, el producto es asociativo y $a(b+c)=ab+ac$, $(a+b)c=ac+bc$. Es conmutativo si lo es el producto y unitario si tiene $1\ne0$. Un dominio de integridad es unitario y conmutativo, con $ab=0\Rightarrow a=0$ o $b=0$. Un cuerpo es unitario y conmutativo y cada elemento no nulo tiene inverso multiplicativo.
+
+\clave{Operar y resolver ecuaciones en un grupo}
+El neutro y cada inverso son únicos. Valen cancelación a ambos lados, $(ab)^{-1}=b^{-1}a^{-1}$, $ax=b\iff x=a^{-1}b$ y $xa=b\iff x=ba^{-1}$. Se cumple $a^0=e$, $a^{-k}=(a^{-1})^k$, $a^ra^s=a^{r+s}$ y $(a^r)^s=a^{rs}$. En notación aditiva, $a^k$ se escribe $ka$. En un producto directo se opera por componentes.
+
+\clave{Hallar orden y generadores}
+$o(a)$ es el menor $n>0$ con $a^n=e$, o infinito si tal $n$ no existe. Calculá potencias hasta volver al neutro en un grupo finito. Si $o(a)=n$, entonces
+\[
+\langle a\rangle=\{e,a,\dots,a^{n-1}\},\quad
+a^k=e\iff n\mid k,\qquad o(a^k)=n/\mcd(n,k).
+\]
+$G$ es cíclico si $G=\langle a\rangle=\{a^k:k\in\Z\}$. Si $G$ es finito, $a$ genera cuando $o(a)=|G|$. En uno cíclico de orden $n$ generado por $a$, $a^k$ genera si $\mcd(n,k)=1$. Todo grupo cíclico es abeliano y sus subgrupos son cíclicos.
+
+\clave{Verificar subgrupo}
+Comprobá $H\subseteq G$, $e\in H$ y $ab^{-1}\in H$ para todo $a,b\in H$, con la operación de $G$. En notación aditiva, verificá $a-b\in H$. Para refutarlo, buscá una condición incumplida.
+
+\subsection{Morfismos de grupos}
+\clave{Verificar y clasificar un morfismo}
+Comprobá $f(a*b)=f(a)\circ f(b)$ para todo $a,b\in G$. Se deduce $f(e_G)=e_H$, $f(a^{-1})=f(a)^{-1}$ y $f(a^k)=f(a)^k$. Resolvé $f(a)=e_H$ para el núcleo y recorré los valores de $f$ (o resolvé $f(a)=b$) para la imagen.
+\[
+\ker f=\{a\in G:f(a)=e_H\}\le G,\qquad
+\im f=\{f(a):a\in G\}\le H .
+\]
+Es monomorfismo si $\ker f=\{e_G\}$, epimorfismo si $\im f=H$ e isomorfismo si cumple ambas. Si el dominio está generado por $a$, la imagen está generada por $f(a)$.
+
+\subsection{Operaciones y ecuaciones modulares}
+\clave{Construir tablas, hallar inversos y divisores de cero}
+Para $m\ge2$, sumá o multiplicá representantes y reducí módulo $m$: $[a]+[b]=[a+b]$ y $[a][b]=[ab]$. $\Z_m$ es un anillo conmutativo unitario, con neutros $[0],[1]$ y opuesto $[-a]$. En la suma, $o([a])=m/\mcd(a,m)$. En el producto, $[a]$ es unidad si $\mcd(a,m)=1$. Con Bézout $au+mv=1$, el inverso es $[u]$. Una clase no nula es divisor de cero si $d=\mcd(a,m)>1$: al multiplicar por $[m/d]\ne[0]$ se obtiene $[0]$. $\Z_m$ es cuerpo si y sólo si $m$ es primo.
+
+\clave{Resolver $ax\equiv b\pmod m$}
+Aplicá Euclides extendido para $d=\mcd(a,m)$ y $au+mv=d$. Si $d\nmid b$, no hay solución. Si $d\mid b$, $x_0=u(b/d)$ y
+\[
+x\equiv x_0\pmod{m/d},\qquad
+[x]_m=[x_0+j(m/d)]_m,\quad j=0,\ldots,d-1.
+\]
+Así hay $d$ clases solución módulo $m$. Para cancelar, $ca\equiv cb\pmod m$ equivale a $a\equiv b\pmod{m/\mcd(c,m)}$. Se conserva $m$ cuando el factor es coprimo con $m$.
+
+\clave{Calcular potencias y $\varphi$}
+$\varphi(m)$ cuenta las unidades y vale $m\prod_{p\mid m}(1-1/p)$ sobre los primos distintos que dividen a $m$. Por Euler, si $\mcd(a,m)=1$, $a^{\varphi(m)}\equiv1\pmod m$. Para $p$ primo, Fermat da $a^p\equiv a\pmod p$ y $a^{p-1}\equiv1\pmod p$ si $p\nmid a$. Reducí la base y, si es unidad, podés reducir el exponente módulo $\varphi(m)$ o $p-1$. Para calcular con cualquier base y exponente no negativo, descomponé el exponente en binario, obtené $a^{2^j}$ por cuadrados sucesivos y multiplicá los factores de los bits $1$, reduciendo en cada paso.
+
+\subsection{Aplicaciones a criptografía}
+\clave{César}
+Representá cada símbolo por un entero $x$ entre $0$ y $m-1$. Con clave $k$, cifrá $c\equiv x+k\pmod m$ y descifrá $x\equiv c-k\pmod m$.
+
+\clave{RSA}
+Elegí primos distintos $p,q$, formá $N=pq$ y calculá $\varphi(N)=(p-1)(q-1)$. Elegí $1<e<\varphi(N)$ coprimo con $\varphi(N)$ y hallá $d>0$ mediante $ed\equiv1\pmod{\varphi(N)}$. La clave pública es $(N,e)$ y el exponente privado es $d$. Para $0\le M<N$, cifrá $C\equiv M^e\pmod N$ y recuperá $M\equiv C^d\pmod N$.
+
+\end{document}
